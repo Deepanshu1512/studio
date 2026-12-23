@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANANTVERSE STUDIO — @anant_sayar.07</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="studio-shell">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div class="brand-text">
+            <span class="brand-name">ANANTVERSE STUDIO</span>
+            <span class="brand-handle">@anant_sayar.07</span>
+          </div>
+        </div>
+
+        <div class="project-switcher">
+          <select id="projectSelect" aria-label="Select project"></select>
+          <button id="btnNewProject" class="btn btn-ghost" title="Create new poetry project">+ New</button>
+          <button id="btnDeleteProject" class="btn btn-ghost btn-icon" title="Delete current project" aria-label="Delete project">×</button>
+        </div>
+
+        <div class="topbar-right">
+          <div id="toolStatusBar" class="tool-pills" aria-label="Installed tool status"></div>
+          <button id="btnSignOut" class="btn btn-ghost btn-sm" style="display:none;">Sign Out</button>
+          <button id="btnSave" class="btn btn-ghost">Save</button>
+          <button id="btnQuickRender" class="btn btn-crimson">Export MP4</button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <!-- Left Navigation Rail -->
+        <nav class="rail" aria-label="Studio modules">
+          <button class="rail-tab active" data-tab="poetry">
+            <span class="tab-num">01</span>
+            <span class="tab-label">Poetry</span>
+          </button>
+          <button class="rail-tab" data-tab="scenes">
+            <span class="tab-num">02</span>
+            <span class="tab-label">Scenes</span>
+          </button>
+          <button class="rail-tab" data-tab="voice">
+            <span class="tab-num">03</span>
+            <span class="tab-label">Voice</span>
+          </button>
+          <button class="rail-tab" data-tab="visuals">
+            <span class="tab-num">04</span>
+            <span class="tab-label">Visuals</span>
+          </button>
+          <button class="rail-tab" data-tab="subtitles">
+            <span class="tab-num">05</span>
+            <span class="tab-label">Subtitles</span>
+          </button>
+          <button class="rail-tab" data-tab="audio">
+            <span class="tab-num">06</span>
+            <span class="tab-label">Audio</span>
+          </button>
+          <button class="rail-tab" data-tab="render">
+            <span class="tab-num">07</span>
+            <span class="tab-label">Render</span>
+          </button>
+        </nav>
+
+        <!-- Center Workbench -->
+        <main class="panel-area">
+          <!-- 01 POETRY EDITOR -->
+          <section id="tab-poetry" class="studio-panel active">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">01 · Manuscript</p>
+                <h2>Poetry Editor</h2>
+              </div>
+              <div class="header-actions">
+                <span id="detectedScriptBadge" class="badge">ROMAN</span>
+                <button id="btnLoadSampleHindi" class="btn btn-ghost btn-sm">Hindi Sample</button>
+                <button id="btnLoadSampleUrdu" class="btn btn-ghost btn-sm">Urdu Sample</button>
+                <button id="btnLoadSampleRoman" class="btn btn-ghost btn-sm">Roman Sample</button>
+              </div>
+            </div>
+
+            <div class="field-row two-col">
+              <label class="field">
+                <span>Poem / Reel Title</span>
+                <input id="inputTitle" type="text" placeholder="Khamosh Raatein" />
+              </label>
+              <label class="field">
+                <span>Poet Credit / Handle</span>
+                <input id="inputCredit" type="text" value="@anant_sayar.07" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-head">
+                <span>Original Poetry (Hindi Devanagari · Urdu · Roman Hindi)</span>
+                <span class="hint">Use <code>---</code> on its own line for manual scene breaks. Words are preserved verbatim.</span>
+              </span>
+              <textarea id="inputPoetry" rows="11" placeholder="Write or paste your poetry here...&#10;&#10;---&#10;&#10;Next scene couplet..."></textarea>
+            </label>
+
+            <div class="field-row three-col">
+              <label class="field">
+                <span>Scene Division Mode</span>
+                <select id="selectSplitMode">
+                  <option value="stanza">Auto Stanza / Couplet</option>
+                  <option value="delimiter">Manual Divider (---)</option>
+                  <option value="line">One Line per Scene</option>
+                  <option value="manual">Single Scene (Manual Split Later)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Target Reel Length</span>
+                <select id="selectPoetryPreset">
+                  <option value="15">15 Seconds (Short Reel)</option>
+                  <option value="30" selected>30 Seconds (Standard Reel)</option>
+                  <option value="60">60 Seconds (Full Nazm)</option>
+                  <option value="auto">Auto (Match Voiceover)</option>
+                </select>
+              </label>
+              <div class="field field-cta">
+                <button id="btnGenerateScenes" class="btn btn-crimson full-width">Build Cinematic Scenes</button>
+              </div>
+            </div>
+
+            <div class="note-card">
+              <strong>Editorial Integrity:</strong> Anantverse preserves your exact poetry — Devanagari matras, Urdu script, and Roman Hindi phrasing are never rewritten, translated, or altered automatically.
+            </div>
+          </section>
+
+          <!-- 02 SCENE GENERATOR -->
+          <section id="tab-scenes" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">02 · Storyboard &amp; Photographic Prompts</p>
+                <h2>Scene Generator</h2>
+              </div>
+              <div class="header-actions">
+                <button id="btnRebuildScenes" class="btn btn-ghost btn-sm">Regenerate from Poetry</button>
+              </div>
+            </div>
+
+            <div class="provider-strip">
+              <div class="provider-strip-head">
+                <span class="label-caps">External AI Image / Video Providers</span>
+                <span class="hint">Keys are read strictly from backend <code>.env</code> — never exposed to browser.</span>
+              </div>
+              <div id="providerList" class="provider-chips"></div>
+            </div>
+
+            <div id="scenesList" class="scenes-list"></div>
+          </section>
+
+          <!-- 03 VOICE STUDIO -->
+          <section id="tab-voice" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">03 · Recitation</p>
+                <h2>Voice Studio</h2>
+              </div>
+              <div class="header-actions">
+                <button id="btnRefreshVoices" class="btn btn-ghost btn-sm">Refresh Voices</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Edge TTS Synthesis</h3>
+                <span class="badge">hi-IN · ur-PK · ur-IN · en-IN</span>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Voice Artist</span>
+                  <select id="selectVoice"></select>
+                </label>
+                <label class="field">
+                  <span>Active Voice Source</span>
+                  <select id="selectVoiceSource">
+                    <option value="edge_tts">Edge TTS Generated</option>
+                    <option value="imported">Imported Recorded Voiceover</option>
+                    <option value="none">No Voiceover (Music Only)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row two-col">
+                <label class="field">
+                  <span class="field-head"><span>Speaking Speed</span><span id="valVoiceRate" class="mono">0%</span></span>
+                  <input id="rangeVoiceRate" type="range" min="-30" max="30" step="2" value="0" />
+                </label>
+                <label class="field">
+                  <span class="field-head"><span>Pitch Shift</span><span id="valVoicePitch" class="mono">0 Hz</span></span>
+                  <input id="rangeVoicePitch" type="range" min="-20" max="10" step="1" value="0" />
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button id="btnSynthesizeVoice" class="btn btn-crimson">Generate Voiceover (Edge TTS)</button>
+                <span id="voiceStatusText" class="hint"></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Import Recorded Voiceover</h3>
+                <span class="badge">MP3 · WAV · M4A · OGG · FLAC</span>
+              </div>
+              <p class="muted-copy">Prefer your own voice for @anant_sayar.07? Upload a studio recording to override TTS.</p>
+              <div class="action-row">
+                <label class="btn btn-ghost file-btn">
+                  Upload Voiceover File
+                  <input id="inputUploadVoice" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
+                </label>
+                <span id="voiceDurationLabel" class="mono muted"></span>
+              </div>
+            </div>
+
+            <div class="card" id="voicePlayerCard" style="display:none;">
+              <h3>Active Voiceover Preview</h3>
+              <audio id="voiceAudioPlayer" controls class="audio-player"></audio>
+            </div>
+          </section>
+
+          <!-- 04 VISUAL STUDIO -->
+          <section id="tab-visuals" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">04 · Monochrome Cinema</p>
+                <h2>Visual Studio</h2>
+              </div>
+              <div class="header-actions">
+                <button id="btnAttachSamplePlates" class="btn btn-ghost btn-sm" title="Creates labeled local monochrome test plates for testing the pipeline">Attach Sample Test Plates</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Global Royal B&amp;W Grade</h3>
+              <div class="field-row three-col">
+                <label class="field">
+                  <span class="field-head"><span>Monochrome</span><span id="valGray" class="mono">96%</span></span>
+                  <input id="rangeGray" type="range" min="0" max="100" value="96" />
+                </label>
+                <label class="field">
+                  <span class="field-head"><span>Contrast</span><span id="valContrast" class="mono">1.12</span></span>
+                  <input id="rangeContrast" type="range" min="0.8" max="1.5" step="0.02" value="1.12" />
+                </label>
+                <label class="field">
+                  <span class="field-head"><span>Brightness</span><span id="valBrightness" class="mono">0.94</span></span>
+                  <input id="rangeBrightness" type="range" min="0.65" max="1.2" step="0.02" value="0.94" />
+                </label>
+              </div>
+              <div class="field-row three-col">
+                <label class="field">
+                  <span class="field-head"><span>Vignette</span><span id="valVignette" class="mono">58%</span></span>
+                  <input id="rangeVignette" type="range" min="0" max="90" value="58" />
+                </label>
+                <label class="field">
+                  <span class="field-head"><span>35mm Film Grain</span><span id="valGrain" class="mono">7.5%</span></span>
+                  <input id="rangeGrain" type="range" min="0" max="20" step="0.5" value="7.5" />
+                </label>
+                <label class="field">
+                  <span>Crimson Accent</span>
+                  <input id="inputCrimson" type="color" value="#9E1B32" />
+                </label>
+              </div>
+              <div class="field-row three-col">
+                <label class="check-field"><input id="chkTitleCard" type="checkbox" checked /> Opening Title Card</label>
+                <label class="check-field"><input id="chkHairlines" type="checkbox" checked /> Royal Hairline Frame</label>
+                <label class="check-field"><input id="chkHandle" type="checkbox" checked /> Show @anant_sayar.07</label>
+              </div>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span>Title Card Duration (s)</span>
+                  <input id="inputTitleSec" type="number" min="0" max="6" step="0.2" value="2.2" />
+                </label>
+                <label class="field">
+                  <span>Handle Position</span>
+                  <select id="selectHandlePos">
+                    <option value="top">Top Safe Zone</option>
+                    <option value="bottom">Bottom Safe Zone</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Per-Scene Media, Camera Motion &amp; Transitions</h3>
+              <p class="muted-copy">Import realistic photography (JPG/PNG/WebP) or B-roll clips (MP4/MOV/WebM). Subtle camera drift keeps the mood calm and cinematic.</p>
+              <div id="visualScenesList" class="visual-scenes-list"></div>
+            </div>
+          </section>
+
+          <!-- 05 SUBTITLE STUDIO -->
+          <section id="tab-subtitles" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">05 · Typography &amp; Timing</p>
+                <h2>Subtitle Studio</h2>
+              </div>
+              <div class="header-actions">
+                <a id="linkExportSrt" class="btn btn-ghost btn-sm" href="#">Export SRT</a>
+                <a id="linkExportVtt" class="btn btn-ghost btn-sm" href="#">Export VTT</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Generate Subtitles with OpenAI Whisper</h3>
+              <div class="field-row three-col">
+                <label class="field">
+                  <span>Whisper Model</span>
+                  <select id="selectWhisperModel">
+                    <option value="tiny">tiny (Fastest CPU)</option>
+                    <option value="base">base (Balanced)</option>
+                    <option value="small" selected>small (Recommended HI/UR)</option>
+                    <option value="medium">medium (Best, Slower CPU)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Speech Language</span>
+                  <select id="selectWhisperLang">
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="ur">Urdu (ur)</option>
+                    <option value="en">English (en)</option>
+                    <option value="auto">Auto-detect</option>
+                  </select>
+                </label>
+                <label class="check-field" style="align-self:end; padding-bottom:10px;">
+                  <input id="chkPreservePoetry" type="checkbox" checked />
+                  Preserve original poetry text
+                </label>
+              </div>
+              <div class="action-row">
+                <button id="btnRunWhisper" class="btn btn-crimson">Run Whisper Transcription</button>
+                <button id="btnSyncPoetryTiming" class="btn btn-ghost">Sync Original Lines (No Whisper)</button>
+                <span id="whisperStatusText" class="hint"></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Typography Style</h3>
+              <div class="field-row four-col">
+                <label class="field">
+                  <span>Position</span>
+                  <select id="selectSubPos">
+                    <option value="center">Center Cinema</option>
+                    <option value="lower_third">Lower Third</option>
+                    <option value="upper_lower">Mid-Lower</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Hindi Size (px)</span>
+                  <input id="inputFontDeva" type="number" min="28" max="86" value="50" />
+                </label>
+                <label class="field">
+                  <span>Urdu Size (px)</span>
+                  <input id="inputFontUrdu" type="number" min="30" max="90" value="54" />
+                </label>
+                <label class="field">
+                  <span>Roman Size (px)</span>
+                  <input id="inputFontRoman" type="number" min="28" max="82" value="44" />
+                </label>
+              </div>
+              <div class="field-row three-col">
+                <label class="check-field"><input id="chkSubEnabled" type="checkbox" checked /> Enable Subtitles</label>
+                <label class="check-field"><input id="chkSubScrim" type="checkbox" checked /> Soft Dark Scrim</label>
+                <label class="check-field"><input id="chkSubRule" type="checkbox" checked /> Crimson Accent Rule</label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Manual Subtitle Cues</h3>
+                <div class="header-actions">
+                  <button id="btnAddCue" class="btn btn-ghost btn-sm">+ Add Cue</button>
+                  <button id="btnSaveCues" class="btn btn-crimson btn-sm">Save Cues</button>
+                </div>
+              </div>
+              <div id="subtitleCuesList" class="cues-list"></div>
+            </div>
+          </section>
+
+          <!-- 06 AUDIO STUDIO -->
+          <section id="tab-audio" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">06 · Sound Design</p>
+                <h2>Audio Studio</h2>
+              </div>
+              <div class="header-actions">
+                <button id="btnCreateAmbient" class="btn btn-ghost btn-sm">Create Ambient Test Bed</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Background Music</h3>
+                <span id="musicNameBadge" class="badge">NONE</span>
+              </div>
+              <div class="action-row">
+                <label class="btn btn-ghost file-btn">
+                  Import Background Music
+                  <input id="inputUploadMusic" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
+                </label>
+                <button id="btnRemoveMusic" class="btn btn-ghost btn-sm">Remove</button>
+                <span id="musicDurationLabel" class="mono muted"></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>FFmpeg Mixer &amp; Mastering</h3>
+              <div class="field-row two-col">
+                <label class="field">
+                  <span class="field-head"><span>Voiceover Volume</span><span id="valVoiceVol" class="mono">100%</span></span>
+                  <input id="rangeVoiceVol" type="range" min="0" max="150" value="100" />
+                </label>
+                <label class="field">
+                  <span class="field-head"><span>Music Volume</span><span id="valMusicVol" class="mono">22%</span></span>
+                  <input id="rangeMusicVol" type="range" min="0" max="100" value="22" />
+                </label>
+              </div>
+              <div class="field-row three-col">
+                <label class="field">
+                  <span>Fade In (s)</span>
+                  <input id="inputFadeIn" type="number" min="0" max="10" step="0.2" value="1.2" />
+                </label>
+                <label class="field">
+                  <span>Fade Out (s)</span>
+                  <input id="inputFadeOut" type="number" min="0" max="12" step="0.2" value="2.2" />
+                </label>
+                <label class="field">
+                  <span>Music Offset (s)</span>
+                  <input id="inputMusicOffset" type="number" min="0" max="300" step="0.5" value="0" />
+                </label>
+              </div>
+              <div class="field-row three-col">
+                <label class="check-field"><input id="chkDuckMusic" type="checkbox" checked /> Smooth Voice Ducking</label>
+                <label class="check-field"><input id="chkMusicLoop" type="checkbox" checked /> Loop Music if Short</label>
+                <label class="check-field"><input id="chkLoudnorm" type="checkbox" checked /> EBU R128 Loudness</label>
+              </div>
+              <div class="action-row">
+                <button id="btnMixAudio" class="btn btn-crimson">Mix Master Audio (FFmpeg)</button>
+                <span id="mixStatusText" class="hint"></span>
+              </div>
+            </div>
+
+            <div class="card" id="mixedPlayerCard" style="display:none;">
+              <h3>Mastered Audio Preview</h3>
+              <audio id="mixedAudioPlayer" controls class="audio-player"></audio>
+            </div>
+          </section>
+
+          <!-- 07 RENDERING -->
+          <section id="tab-render" class="studio-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">07 · Delivery &amp; Mastering</p>
+                <h2>Render &amp; Export</h2>
+              </div>
+              <span class="badge badge-crimson">1080×1920 · 9:16 MP4</span>
+            </div>
+
+            <div class="card">
+              <h3>Instagram Reels Export Settings</h3>
+              <div class="preset-buttons" role="group" aria-label="Duration presets">
+                <button class="preset-btn" data-preset="15">15s Reel</button>
+                <button class="preset-btn active" data-preset="30">30s Reel</button>
+                <button class="preset-btn" data-preset="60">60s Nazm</button>
+                <button class="preset-btn" data-preset="auto">Auto (Voice)</button>
+              </div>
+
+              <div class="field-row three-col" style="margin-top:16px;">
+                <label class="field">
+                  <span>Resolution</span>
+                  <select id="selectResolution">
+                    <option value="1080x1920" selected>1080 × 1920 (9:16 Instagram)</option>
+                    <option value="720x1280">720 × 1280 (Fast Draft 9:16)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Frame Rate</span>
+                  <select id="selectFps">
+                    <option value="30" selected>30 fps (Instagram Standard)</option>
+                    <option value="24">24 fps (Cinema)</option>
+                    <option value="60">60 fps (Ultra Smooth)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>HyperFrames Quality</span>
+                  <select id="selectQuality">
+                    <option value="draft">Draft (Fastest)</option>
+                    <option value="looks" selected>Looks (Recommended)</option>
+                    <option value="delivery">Delivery (Highest)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="action-row" style="margin-top:18px;">
+                <button id="btnStartRender" class="btn btn-crimson">Render MP4 (HyperFrames + FFmpeg)</button>
+                <button id="btnCancelRender" class="btn btn-ghost" style="display:none;">Cancel Render</button>
+                <button id="btnPreviewComp" class="btn btn-ghost">Build Composition Preview</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Render Pipeline Log</h3>
+                <span id="renderJobBadge" class="badge">IDLE</span>
+              </div>
+              <pre id="renderLog" class="log-console">Ready. Configure poetry, voice, visuals, and audio, then click Render MP4.</pre>
+            </div>
+
+            <div class="card" id="renderJobsCard">
+              <div class="card-title-row">
+                <h3>Recent Render Jobs</h3>
+                <button id="btnRefreshJobs" class="btn btn-ghost btn-sm">Refresh</button>
+              </div>
+              <div id="renderJobsList" class="jobs-list"><span class="hint">No jobs yet.</span></div>
+            </div>
+
+            <div class="card" id="renderOutputCard" style="display:none;">
+              <div class="card-title-row">
+                <h3>Final Export</h3>
+                <a id="linkDownloadMp4" class="btn btn-crimson btn-sm" href="#" download>Download MP4</a>
+              </div>
+              <div id="renderInfoLine" class="mono muted" style="margin-bottom:12px;"></div>
+              <video id="renderVideoPlayer" controls class="render-player"></video>
+            </div>
+          </section>
+        </main>
+
+        <!-- Right Live 9:16 Preview Monitor -->
+        <aside class="monitor-pane">
+          <div class="monitor-head">
+            <span class="label-caps">Live Monitor</span>
+            <span class="mono muted">9:16 · 1080×1920</span>
+          </div>
+          <div class="phone-frame" id="previewFrame">
+            <div class="pv-bg" id="pvBg">
+              <img id="pvImg" alt="" style="display:none;" />
+              <video id="pvVideo" muted loop playsinline autoplay style="display:none;"></video>
+              <div id="pvPromptPlate" class="pv-prompt-plate">
+                <div class="pv-arch"></div>
+                <span class="pv-plate-tag">PROMPT ONLY</span>
+              </div>
+            </div>
+            <div class="pv-vignette" id="pvVignette"></div>
+            <div class="pv-grain" id="pvGrain"></div>
+            <div class="pv-hairline top" id="pvLineTop"></div>
+            <div class="pv-hairline bottom" id="pvLineBottom"></div>
+            <div class="pv-handle top" id="pvHandle">
+              <span class="pv-dot"></span><span id="pvHandleText">@anant_sayar.07</span>
+            </div>
+            <div class="pv-sub-wrap" id="pvSubWrap">
+              <div class="pv-sub-box" id="pvSubBox">
+                <div class="pv-sub-rule" id="pvSubRule"></div>
+                <p id="pvSubText" class="pv-sub-text script-roman">Write poetry to preview...</p>
+              </div>
+            </div>
+          </div>
+          <div class="scrubber-head">
+            <span class="label-caps">Scenes</span>
+            <span id="pvAssetBadge" class="badge">PROMPT ONLY</span>
+          </div>
+          <div id="sceneScrubber" class="scene-scrubber"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Production Studio Sign-In Overlay (shown only when backend requires auth) -->
+    <div id="authOverlay" class="auth-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <form id="authForm" class="auth-card">
+        <div class="brand-mark" style="margin:0 auto 14px;"></div>
+        <p class="eyebrow">ANANTVERSE STUDIO</p>
+        <h2 id="authTitle">Studio Access</h2>
+        <p class="muted-copy" style="margin-top:8px;">Enter your <code>ANANTVERSE_API_KEY</code> to unlock @anant_sayar.07 production tools.</p>
+        <label class="field" style="text-align:left; margin-top:14px;">
+          <span>Access Key</span>
+          <input id="inputApiKey" type="password" autocomplete="current-password" placeholder="Paste studio access key" required />
+        </label>
+        <p id="authError" class="hint" style="color:#e58390; min-height:16px; margin-bottom:10px;"></p>
+        <button id="btnAuthSubmit" type="submit" class="btn btn-crimson full-width">Unlock Studio</button>
+      </form>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
